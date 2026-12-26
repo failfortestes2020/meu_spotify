@@ -10,8 +10,6 @@ use tao::{
 use wry::{WebViewBuilder, WebView};
 
 const HOME: &str = "https://open.spotify.com/";
-const MINI_WIDTH: f64 = 430.0;
-const MINI_HEIGHT: f64 = 560.0;
 
 fn valid_spotify_url(url: &str) -> bool {
     url == "https://open.spotify.com" ||
@@ -37,7 +35,28 @@ fn main() -> wry::Result<()> {
 
     let webview: WebView = WebViewBuilder::new()
         .with_url(HOME)
-        .with_devtools(cfg!(debug_assertions))
+        .with_devtools(false)
+        .with_initialization_script(r#"
+            (() => {
+              const style = document.createElement("style");
+              style.textContent = `
+                *, *::before, *::after {
+                  animation-duration: 0.001ms !important;
+                  animation-iteration-count: 1 !important;
+                  transition-duration: 0.001ms !important;
+                  scroll-behavior: auto !important;
+                }
+              `;
+              const install = () => {
+                if (!document.getElementById("todiox-reduced-motion")) {
+                  style.id = "todiox-reduced-motion";
+                  (document.head || document.documentElement).appendChild(style);
+                }
+              };
+              install();
+              document.addEventListener("DOMContentLoaded", install, { once: true });
+            })();
+        "#)
         .with_navigation_handler(|url| {
             // Keep Spotify's account sign-in in the same webview.
             // Third-party pages are opened in the default browser.
