@@ -3,11 +3,12 @@ use std::process::Command;
 use slint::{ComponentHandle, SharedString};
 
 slint::slint! {
+    import { Button, LineEdit } from "std-widgets.slint";
     export component MusicWindow inherits Window {
         title: "TODIOX Music";
         width: 380px;
         height: 340px;
-        background: #10151e;
+        background: rgb(16, 21, 30);
         in-out property <string> status: "Pronto para iniciar o Spotify";
         callback launch();
         callback open_web();
@@ -15,19 +16,19 @@ slint::slint! {
         VerticalLayout {
             padding: 22px;
             spacing: 14px;
-            Text { text: "◉  TODIOX MUSIC"; color: #1ed760; font-size: 25px; font-weight: 700; }
-            Text { text: "Launcher leve para Spotify"; color: #b5bdca; font-size: 13px; }
-            Rectangle { height: 1px; background: #303b4b; }
-            Text { text: root.status; color: #e2e8f0; wrap: word-wrap; }
+            Text { text: "◉  TODIOX MUSIC"; color: rgb(30, 215, 96); font-size: 25px; font-weight: 700; }
+            Text { text: "Launcher leve para Spotify"; color: rgb(181, 189, 202); font-size: 13px; }
+            Rectangle { height: 1px; background: rgb(48, 59, 75); }
+            Text { text: root.status; color: rgb(226, 232, 240); wrap: word-wrap; }
             Button { text: "Abrir Spotify instalado"; clicked => { root.launch(); } }
             Button { text: "Abrir Spotify Web"; clicked => { root.open_web(); } }
-            Text { text: "Pesquisar uma música ou artista"; color: #b5bdca; }
+            Text { text: "Pesquisar uma música ou artista"; color: rgb(181, 189, 202); }
             HorizontalLayout {
                 spacing: 8px;
                 search_input := LineEdit { placeholder-text: "Digite sua pesquisa"; }
                 Button { text: "Buscar"; clicked => { root.search(search_input.text); } }
             }
-            Text { text: "Sem navegador embutido. Sem reprodução própria."; color: #78869a; font-size: 11px; wrap: word-wrap; }
+            Text { text: "Sem navegador embutido. Sem reprodução própria."; color: rgb(120, 134, 154); font-size: 11px; wrap: word-wrap; }
         }
     }
 }
