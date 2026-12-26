@@ -1,10 +1,13 @@
 [package]
 name = "todiox-music"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 
 [dependencies]
-slint = { version = "1.9", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }
+slint = { version = "=1.19.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Media_Control", "Foundation", "Foundation_Collections", "Storage_Streams"] }
 
 [profile.release]
 opt-level = "z"
