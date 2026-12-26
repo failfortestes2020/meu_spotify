@@ -1,26 +1,27 @@
-# TODIOX Music 0.2
+# TODIOX Music 0.3 — Spotify WebView2
 
-Mini player experimental para Spotify no Windows, escrito em Rust com Slint.
+Aplicativo Windows experimental em Rust + Wry/WebView2. **Não exige o Spotify desktop aberto.**
 
 ## Recursos
-- Abre o Spotify instalado (`spotify:`) ou Spotify Web.
-- Pesquisa no Spotify Web.
-- Lê título, artista e status da reprodução usando **Global System Media Transport Controls** (GSMTC) do Windows.
-- Envia play/pause, próxima e anterior para a sessão de mídia do Spotify.
-- Atualiza os metadados a cada 2 segundos.
-- Não embute Chromium/WebView2 e não reproduz áudio independentemente.
+- Uma única janela WebView2 dedicada ao Spotify Web Player.
+- Perfil persistente em `%LOCALAPPDATA%\\TODIOX\\Music\\WebView2` para manter login e cache.
+- F11 alterna janela normal e compacta; F5 recarrega; Ctrl+Home retorna à página inicial.
+- Links fora dos domínios principais do Spotify abrem no navegador padrão.
+- Sem Electron, sem janela adicional de interface HTML, sem múltiplas abas.
 
-## Executar
-No Windows 10/11, com Rust/Cargo instalado:
-
+## Testar no Windows
 ```powershell
 git pull origin main
+cargo check
 cargo test
 cargo run --release
 ```
 
-O Spotify precisa estar instalado e em reprodução para fornecer uma sessão de mídia. Os recursos GSMTC dependem da disponibilidade da sessão e das permissões do Windows.
-
-**Ainda não implementados:** capa real, volume, bandeja do sistema.
-
-**Status de validação:** alterações publicadas no GitHub; compilação Windows ainda precisa ser testada localmente.
+## Limitações e próximos testes
+- **Compatibilidade de DRM e reprodução não garantida:** confirme login e áudio no seu PC.
+- O consumo de memória deve incluir o processo `todiox-music.exe` e os processos `msedgewebview2.exe` associados.
+- F11 ajusta o tamanho da janela, **não** substitui a interface responsiva do Spotify.
+- O WebView2 Runtime deve estar instalado.
+- Alguns fluxos de autenticação podem usar outros domínios; a política de navegação pode precisar ser ajustada conforme os testes.
+- Não há bloqueio de anúncios, bypass de DRM ou download de áudio.
+- Código publicado, mas ainda não compilado em Windows neste ambiente.
